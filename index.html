@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Find Your Table · Ibnul &amp; Asmita</title><meta name="claude:search" content="Wedding seating finder for the Ibnul and Asmita reception. Guests type their name to see their table and seat across two sessions, 8–9 PM and 9–10 PM Bangladesh time, with all 14 tables drawn as round tables with chairs and names. Also known as a seating chart or table finder."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Jost:wght@400;500&amp;display=swap"><style id="css">
+:root{--bg:#f3f1ed;--card:#fbfaf8;--ink:#1b1b1e;--mut:#74767b;--line:#d8d4cc;--tab:#fff;--chair:#ece9e3;--back:#c6c1b7;--acc:#a8112c;--ab:#fbe4e8;--oa:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101012;--card:#18181b;--ink:#f1efeb;--mut:#9b9da2;--line:#2e2e34;--tab:#222226;--chair:#28282d;--back:#3d3d45;--acc:#ef6a82;--ab:#3a1a22;--oa:#1a0a0e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101012;--card:#18181b;--ink:#f1efeb;--mut:#9b9da2;--line:#2e2e34;--tab:#222226;--chair:#28282d;--back:#3d3d45;--acc:#ef6a82;--ab:#3a1a22;--oa:#1a0a0e;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Jost,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.hero{text-align:center;padding:34px 16px 16px}.hero small,.sh small{letter-spacing:.3em;text-transform:uppercase;color:var(--mut);font-size:11px}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:6px 0}h1{font-size:clamp(38px,9vw,60px);line-height:1}
+.hero p{margin:4px 0;color:var(--mut)}.hero .lead{color:var(--ink);font-size:17px;margin-top:14px}
+.jump{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.jump button,.mb button,.ab button,#adm{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px 14px;border-bottom:1px solid var(--line)}
+.sw{max-width:640px;margin:auto;position:relative}
+input,select{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.res{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:55vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px #0003}
+.res button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;font:inherit;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:11px 14px;cursor:pointer}
+.res button:hover{background:var(--ab)}.res em{display:block;font-style:normal;color:var(--mut);font-size:13px}.res .pl{text-align:right;color:var(--acc);font-weight:500;white-space:nowrap}
+.more{margin:0;padding:12px 14px;color:var(--mut)}
+.sess{max-width:1300px;margin:0 auto;padding:36px 14px 8px}.sh{text-align:center;margin-bottom:20px}.sh h2{font-size:clamp(30px,6vw,42px)}.sh p{margin:0;color:var(--acc);font-size:13px;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 4px}
+.wrap{position:relative;width:100%;overflow:hidden}
+.st{position:absolute;top:0;left:50%;width:360px;height:336px;transform-origin:top center;transform:translateX(-50%) scale(var(--k,1))}
+.tb{position:absolute;left:106px;top:94px;width:148px;height:148px;border-radius:50%;background:var(--tab);border:1px solid var(--line);box-shadow:inset 0 0 0 7px var(--card),inset 0 0 0 8px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tb small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}.tb b{font:500 44px/1 'Cormorant Garamond',Georgia,serif;margin:3px 0}.tb em{font-style:normal;font-size:11px;color:var(--mut)}
+.seat{position:absolute;width:80px;height:42px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px 5px;border-radius:12px;background:var(--chair);border:1px solid var(--line);box-shadow:calc(var(--ox)*3px) calc(var(--oy)*3px) 0 var(--back);font:500 11.5px/1.12 Jost,system-ui,sans-serif}
+.seat i{position:absolute;top:-7px;left:-5px;width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 9px/16px Jost,sans-serif;font-style:normal}
+.seat b{font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.seat.e b{color:var(--mut);font-style:italic;font-weight:400}.seat.m{background:var(--ab);border-color:var(--acc);box-shadow:calc(var(--ox)*3px) calc(var(--oy)*3px) 0 var(--acc)}
+.seat.f{background:var(--acc);color:var(--oa);border-color:var(--acc);animation:p 1s 4}.seat.f i{background:var(--oa);color:var(--acc)}
+@keyframes p{50%{transform:scale(1.18)}}
+.ed .seat{cursor:pointer;outline:1.5px dashed var(--mut);outline-offset:2px}
+footer{text-align:center;color:var(--mut);padding:36px 16px 90px;font-size:13px}#adm{margin-top:12px;font-size:12px}
+.ab{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ab .p,.mb .p{background:var(--acc);color:var(--oa);border-color:var(--acc)}.ab span{font-size:13px;color:var(--mut)}
+.md{position:fixed;inset:0;z-index:50;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px}.md[hidden],.res[hidden],.ab[hidden]{display:none}
+.mc{background:var(--card);border-radius:18px;padding:18px;width:min(420px,100%);display:grid;gap:10px}.mc h3{margin:0;font:500 24px 'Cormorant Garamond',Georgia,serif}.mc label{font-size:13px;color:var(--mut);display:grid;gap:4px}.mb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+
+/* Colourful wedding reception theme */
+:root{
+  --bg:#fff7ef;
+  --card:#fffdf9;
+  --ink:#38233f;
+  --mut:#806d82;
+  --line:#ead8c9;
+  --tab:#fffaf0;
+  --chair:#e5f3ed;
+  --back:#9fcbbb;
+  --acc:#bd4770;
+  --ab:#fde2eb;
+  --oa:#fffaf7;
+  color-scheme:light;
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(255,203,159,.42),transparent 30%),
+    radial-gradient(ellipse at 92% 12%,rgba(210,190,245,.34),transparent 32%),
+    radial-gradient(ellipse at 55% 95%,rgba(167,224,207,.30),transparent 35%),
+    var(--bg);
+}
+.hero{
+  background:linear-gradient(120deg,rgba(255,231,213,.82),rgba(249,226,239,.72),rgba(226,239,231,.78));
+  border-bottom:1px solid var(--line);
+}
+.hero small{color:#9b526d}
+h1{color:#793b63;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.hero .lead{color:#60445e}
+.jump button{
+  background:linear-gradient(135deg,#fffdf8,#f9e7ee);
+  border-color:#e5bfd0;
+  color:#783b60;
+}
+.jump button:hover{background:#f5dbe7}
+.bar{background:rgba(255,247,239,.94);backdrop-filter:blur(12px)}
+input,select{border-color:#e5c9d6}
+input:focus,select:focus{outline-color:#bd4770}
+.res{border-color:#e7c8d5}
+.res button:hover{background:#fff0f4}
+.res .pl{color:#a13f68}
+.sh h2{color:#674078}
+.sh p{color:#b34e70}
+.tc{
+  background:linear-gradient(145deg,#fffefa,#fff5f1);
+  border-color:#ead5dc;
+  box-shadow:0 7px 20px rgba(103,64,120,.08);
+}
+.tb{
+  background:radial-gradient(circle at 35% 28%,#fffef9,#f9e9cc);
+  border:2px solid #d6ad69;
+  box-shadow:inset 0 0 0 7px #fff8e9,inset 0 0 0 9px #e6c98f,0 5px 14px rgba(139,99,48,.12);
+}
+.tb small{color:#96713f}
+.tb b{color:#76502d}
+.tb em{color:#8d7355}
+.seat{
+  background:linear-gradient(145deg,#e6f5ef,#d5eee5);
+  border-color:#acd5c7;
+  box-shadow:calc(var(--ox)*3px) calc(var(--oy)*3px) 0 #9bcbbb;
+  color:#285b4d;
+}
+.seat i{background:#397d69;color:#fff}
+.seat.e{
+  background:linear-gradient(145deg,#f1eef8,#e8e2f3);
+  border-color:#d3c6e7;
+  box-shadow:calc(var(--ox)*3px) calc(var(--oy)*3px) 0 #c6b8df;
+}
+.seat.e b{color:#8b7c9b}
+.seat.m{
+  background:linear-gradient(145deg,#fff0c9,#ffe4a2);
+  border-color:#e4b84d;
+  box-shadow:calc(var(--ox)*3px) calc(var(--oy)*3px) 0 #d7a93e;
+  color:#694b16;
+}
+.seat.m i{background:#a8781e;color:#fff}
+.seat.f{
+  background:linear-gradient(145deg,#c34c78,#9e315f);
+  border-color:#9e315f;
+  box-shadow:calc(var(--ox)*3px) calc(var(--oy)*3px) 0 #7e234d;
+  color:#fff;
+}
+.seat.f i{background:#fff;color:#9e315f}
+footer{color:#806d82}
+#adm{background:#fff0f4;border-color:#e5bfd0;color:#793b63}
+.ab{background:rgba(255,253,249,.96);border-color:#ead5dc;backdrop-filter:blur(12px)}
+.ab .p,.mb .p{background:#a83f70;border-color:#a83f70}
+.ab button:not(.p),.mb button:not(.p){background:#fff8f2;border-color:#e6d2c9;color:#60445e}
+.md{background:rgba(55,31,54,.48)}
+.mc{border:1px solid #ead5dc;box-shadow:0 16px 50px rgba(64,34,60,.22)}
+.mc h3{color:#793b63}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:light}
+}
+
+</style></head><body><div id="root"></div>
+<script id="seating-data" type="application/json">{"sessions":[{"time":"8:00 – 9:00 PM","tables":[["Ikram","Ikram's wife","Ikram's daughter — Namira","Ikra's mother","Ikra's father","Ikra's brother","Tahsin's mother","Mahadi","Shiraj","nasrin"],["Babul","Roena","Sami","Galib's father-in-law","Galib's mother-in-law","Ragib","Fozlu","Romana","Labiba","Ashfaq"],["Fardin","Anika","Humaira","Fatima","Sumaya","Fardin's father-in-law","Fardin's mother-in-law","Fahmid","Israt's Daughter",""],["Tanzim","Taswar","Tanzim's mother","Fayyad","Fuad","Iqbal","Mitu's wife","Mitu","Israt","Israt's husband"],["Rumina","Kazlu","Morsalin","Sagir","Rashed","Rashed's wife","Kochi","Kochi's husband","Rupa","Rupa's husband"],["Rupa's first daughter","Rupa's second daughter","Shiru","Shiru's husband","Shiru's child","Niru","Niru's husband","Niru's child","Manha",""],["Fabiha","Samin Bhai","Fabiha's father-in-law","Fabiha's mother-in-law","Israr","Fahim's wife","Toslima","Toslima's husband","Zayd","Iqra"],["Nisha","Ifaz","Ifaz's first son","Ifaz's second son","Niaz","Rozi","Tahsin","Tasnim","Tabsir","Mahwin(under 5)"],["Abrar","Abrar's mother","Hosna","Mashrur","Josna","bulbul","Sadat","jhonny","",""],["Zikrun","Ahmed","Pinky","Muhammad(less then 5)","Kamrun","Abir","Abir's wife","Taha","Tarek","Tanhaj(less then 5)/Shashuri"],["Sala Uddin","Aly","Razin","Wasi","Tisha","Alvi","Ima","Ima's father","Ima's mother","Eniya(under 5)"],["Imran","Imran's wife","Imran's daughter","Imran's son","Farida","Farida's husband","Farida's son","Farida's daughter","Hasan","Hasan's wife"],["Ima's brother","Ima's sister-in-law","Ala Uddin","Lamia","Lamia's mother","Lamia's father","Suja","Roshan","Warda","Warisah"],["Daniel","Hasan's son","Hasan's son","Hasan's Daughter","Mahi","Mahi's daughter","","","",""]]},{"time":"9:00 – 10:00 PM","tables":[["Rumel's wife","Punty","Shumu","Samiha","Samannaz","Rumel","Jenita","Boro Mami","Samannaz Husband",""],["Shilpi","Ariya","Tumpa","Kochi","Kochi's husband","Arika","Asfi","Asfi's wife","Asfi's father-in-law","Asfi's mother-in-law"],["Moni Apa","Moni Apa's husband","Didar's Guest 1","Flora","Fakru","Tanzin","Daizi","Daizi's Husband","Bonanza","Bonanza's husband"],["Rico","Rico's wife","Kasem","Lunik","Damin","Mukta","Sohel","Umer","Hero","Hero's wife"],["Khaleda","Soniya","Monali","Sadia","Nadia","Khaleda's Husband","Tahmid","Tahmid's Wife","Rina","Faruk"],["Molly","Molly's family member 1","Molly's family member 2","Molly's family member 3","Polly","Polly's family member 1","Polly's family member 2","Polly's family member 3","Polly's family member 4",""],["Jargis's friend 1","Jargis's friend 2","Jargis's friend 3","Jargis's friend 4","Jargis's friend 5","Jargis's friend 6","Jargis's friend 7","Jargis's friend 8","Jargis's friend 9","Jargis's friend 10"],["Jargis's friend 11","Jargis's friend 12","Jargis's friend 13","Jargis's friend 14","Jargis's friend 15","Jargis's friend 16","Jargis's friend 17","Jargis's friend 18","Jargis's friend 19","Jargis's friend 20"],["Labib's friend 1","Labib's friend 2","Labib's friend 3","Labib's friend 4","Labib's friend 5","Labib's friend 6","Labib's friend 7","Labib's friend 8","Labib's friend 9","Labib's friend 10"],["Rabbani","Rabbani's wife","Babul","Babul's wife","Babul's son","Selim","Selim's wife","Selim's first daughter","Selim's second daughter",""],["Harun","Shumi","Harun's family member 2","Harun's family member 3","","","","","",""]]}]}</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script id="app">
+const HEAD="<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\"><title>Find Your Table · Ibnul &amp; Asmita</title><meta name=\"claude:search\" content=\"Wedding seating finder for the Ibnul and Asmita reception. Guests type their name to see their table and seat across two sessions, 8–9 PM and 9–10 PM Bangladesh time, with all 14 tables drawn as round tables with chairs and names. Also known as a seating chart or table finder.\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Jost:wght@400;500&amp;display=swap\">",$=i=>document.getElementById(i),W=360,H=336,CX=180,CY=168,RX=140,RY=122,S=10;
+let DATA=JSON.parse($('seating-data').textContent);const clone=o=>JSON.parse(JSON.stringify(o));
+let draft=clone(DATA),q='',open=true,focus=null,editing=false,canEdit=false;
+// Add your Firebase web app configuration here after creating the Firebase project.
+const firebaseConfig={apiKey:'AIzaSyDZWiygF44ZjUnr1DLwHRR1YZ6k_espt4U',authDomain:'wedding-seating-e3769.firebaseapp.com',projectId:'wedding-seating-e3769',storageBucket:'wedding-seating-e3769.firebasestorage.app',messagingSenderId:'401268268102',appId:'1:401268268102:web:41330132e007b0cab53e47'};
+let auth=null,db=null;
+try{if(firebaseConfig.apiKey!=='PASTE_API_KEY'){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();}}catch(e){console.error('Firebase setup:',e)}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const buildHtml=d=>'<!doctype html><html lang="en"><head>'+HEAD+'<style id="css">'+$('css').textContent+'</style></head><body><div id="root"></div><script id="seating-data" type="application/json">'+JSON.stringify(d).replace(/</g,'\\u003c')+'<\/script><script id="app">'+$('app').textContent+'<\/script></body></html>';
+function find(){const t=norm(q).split(' ').filter(Boolean),r=[];if(!t.length)return r;draft.sessions.forEach((s,si)=>s.tables.forEach((tb,ti)=>tb.forEach((n,k)=>{if(n){const m=norm(n);if(t.every(w=>m.includes(w)))r.push({si,ti,k,n})}})));return r}
+function seat(si,ti,k,n,m,f){const a=(-72+36*k)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return `<div class="seat${n?'':' e'}${m?' m':''}${f?' f':''}" style="left:${(CX+RX*c-40).toFixed(1)}px;top:${(CY+RY*s-21).toFixed(1)}px;--ox:${c.toFixed(2)};--oy:${s.toFixed(2)}" data-s="${si}" data-t="${ti}" data-k="${k}"><i>${k+1}</i><b${n.length>22?' style="font-size:10.5px"':''}>${n?esc(n):'Empty'}</b></div>`}
+function tables(){const hs=new Set(find().map(h=>h.si+'-'+h.ti+'-'+h.k));
+$('main').innerHTML=draft.sessions.map((s,si)=>`<section class="sess" id="s${si}"><div class="sh"><small>Session ${si+1}</small><h2>${esc(s.time)}</h2><p>BANGLADESH TIME (BDT)</p></div><div class="grid">${s.tables.map((tb,ti)=>`<article class="tc" id="t${si}-${ti}"><div class="wrap"><div class="st"><div class="tb"><small>Table</small><b>${ti+1}</b><em>${tb.filter(Boolean).length} / ${S} seated</em></div>${tb.map((n,k)=>seat(si,ti,k,n,hs.has(si+'-'+ti+'-'+k),focus===si+'-'+ti+'-'+k)).join('')}</div></div></article>`).join('')}</div></section>`).join('');fit()}
+function fit(){document.querySelectorAll('.wrap').forEach(w=>{const k=Math.min(1,w.clientWidth/W);w.style.setProperty('--k',k);w.style.height=H*k+'px'})}
+addEventListener('resize',fit);
+function results(){const r=find(),e=$('res');if(!q.trim()||!open){e.hidden=true;return}e.hidden=false;
+e.innerHTML=r.length?r.slice(0,40).map((h,i)=>`<button data-i="${i}"><span><strong>${esc(h.n)}</strong><em>Session ${h.si+1} · ${esc(draft.sessions[h.si].time)}</em></span><span class="pl">Table ${h.ti+1}<br>Seat ${h.k+1}</span></button>`).join('')+(r.length>40?'<p class="more">Keep typing to narrow it down…</p>':''):'<p class="more">No match yet. Try just your first name, or ask a member of the welcome team.</p>'}
+function changes(){let c=0;draft.sessions.forEach((s,si)=>s.tables.forEach((t,ti)=>t.forEach((n,k)=>{if(n!==DATA.sessions[si].tables[ti][k])c++})));return c}
+function bar(){const b=$('ab');b.hidden=!editing;document.body.classList.toggle('ed',editing);if(!editing)return;const c=changes();
+b.innerHTML=`<span>${c?c+' unpublished change'+(c>1?'s':''):'Tap a seat to rename or remove a guest'}</span><button data-x="add">+ Add guest</button><button class="p" data-x="pub"${c?'':' disabled'}>Save changes</button><button data-x="exit">${c?'Discard':'Close editor'}</button><button data-x="logout">Log out</button>`}
+function show(h){const m=$('md');m.hidden=!h;m.innerHTML=h||''}
+function seatsOpts(){const s=+$('as').value,t=+$('at').value;$('ak').innerHTML=draft.sessions[s].tables[t].map((n,k)=>n?'':`<option value="${k}">Seat ${k+1}</option>`).join('')||'<option value="">Table is full</option>'}
+function refresh(){tables();results();bar()}
+function init(){
+$('root').innerHTML=`<header class="hero"><small>Wedding Reception</small><h1>Ibnul &amp; Asmita</h1><p>Well Agro · Chattogram</p><p class="lead">Type your name to find your table and seat.</p><nav class="jump">${DATA.sessions.map((s,i)=>`<button data-go="${i}">Session ${i+1} · ${esc(s.time)}</button>`).join('')}</nav></header><div class="bar"><div class="sw"><input id="q" type="search" placeholder="Search your name…" autocomplete="off" aria-label="Search guest name"><div class="res" id="res" hidden></div></div></div><main id="main"></main><footer>Can’t find your name? Please ask a member of the welcome team.<br><button id="adm">Admin Login</button></footer><div class="ab" id="ab" hidden></div><div class="md" id="md" hidden></div>`;
+tables();
+$('q').addEventListener('input',e=>{q=e.target.value;open=true;focus=null;tables();results()});
+$('q').addEventListener('focus',()=>{if(q){open=true;results()}});
+$('root').addEventListener('click',e=>{const t=e.target.closest('button,.seat');if(!t)return;const d=t.dataset;
+if(d.go!==undefined)return $('s'+d.go).scrollIntoView({behavior:'smooth'});
+if(d.i!==undefined){const h=find()[+d.i];focus=h.si+'-'+h.ti+'-'+h.k;open=false;results();tables();return $('t'+h.si+'-'+h.ti).scrollIntoView({behavior:'smooth',block:'center'})}
+if(t.id==='adm'){if(!auth||!auth.currentUser){show(`<div class="mc"><h3>Admin Login</h3><p style="margin:0;color:var(--mut);font-size:13px">Sign in with your admin email and password.</p><input id="loginEmail" type="email" placeholder="Admin email" autocomplete="username"><input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password"><div class="mb"><button data-x="c">Cancel</button><button class="p" data-x="login">Log in</button></div></div>`);return}editing=!editing;return refresh()}
+if(d.x==='add'){show(`<div class="mc"><h3>Add guest</h3><input id="an" placeholder="Guest name" autocomplete="off"><label>Session<select id="as">${draft.sessions.map((s,i)=>`<option value="${i}">Session ${i+1} · ${esc(s.time)}</option>`).join('')}</select></label><label>Table<select id="at">${draft.sessions[0].tables.map((_,i)=>`<option value="${i}">Table ${i+1}</option>`).join('')}</select></label><label>Seat<select id="ak"></select></label><div class="mb"><button data-x="c">Cancel</button><button class="p" data-x="addok">Add</button></div></div>`);seatsOpts();return $('an').focus()}
+if(d.x==='exit'){draft=clone(DATA);editing=false;return refresh()}
+if(d.x==='logout'){auth.signOut();editing=false;return refresh()}
+if(d.x==='pub')return pub(t);
+if(editing&&t.classList.contains('seat')){const si=+d.s,ti=+d.t,k=+d.k;show(`<div class="mc" data-s="${si}" data-t="${ti}" data-k="${k}"><h3>Session ${si+1} · Table ${ti+1} · Seat ${k+1}</h3><input id="mn" value="${esc(draft.sessions[si].tables[ti][k])}" placeholder="Guest name (blank = Empty)" autocomplete="off"><div class="mb"><button data-x="c">Cancel</button><button class="p" data-x="save">Save</button></div></div>`);$('mn').focus()}});
+$('md').addEventListener('click',e=>{const x=e.target.dataset.x;if(e.target===$('md')||x==='c')return show('');
+if(x==='save'){const m=e.target.closest('.mc').dataset;draft.sessions[+m.s].tables[+m.t][+m.k]=$('mn').value.trim().slice(0,60);show('');refresh()}
+if(x==='login'){if(!auth)return alert('Firebase is not configured yet. Please complete the setup instructions.');const email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||!password)return alert('Enter your admin email and password.');auth.signInWithEmailAndPassword(email,password).then(()=>{show('');editing=true;refresh()}).catch(err=>alert('Login failed: '+err.message))}
+if(x==='addok'){const n=$('an').value.trim().slice(0,60),k=$('ak').value;if(!n||k==='')return;draft.sessions[+$('as').value].tables[+$('at').value][+k]=n;show('');refresh()}});
+$('md').addEventListener('change',e=>{if(e.target.id==='as'||e.target.id==='at')seatsOpts()});
+$('md').addEventListener('keydown',e=>{if(e.key==='Enter'){const p=$('md').querySelector('.p');if(p)p.click()}if(e.key==='Escape')show('')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){open=false;results()}});
+}
+async function pub(b){
+ if(!db||!auth||!auth.currentUser){alert('Please configure Firebase and log in as admin first.');return}
+ b.disabled=true;b.textContent='Saving…';
+ try{await db.collection('seating').doc('main').set({sessions:draft.sessions,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});DATA=clone(draft);editing=false;refresh();alert('Seating changes saved. All guests will now see the updates.')}
+ catch(e){b.disabled=false;b.textContent='Save changes';alert('Could not save changes: '+e.message)}
+}
+async function loadCloudData(){
+ if(!db)return;
+ try{const snap=await db.collection('seating').doc('main').get();if(snap.exists&&snap.data().sessions){DATA={sessions:snap.data().sessions};draft=clone(DATA);refresh()}}
+ catch(e){console.error('Could not load seating data:',e)}
+}
+
+init();
+if(db){loadCloudData();auth.onAuthStateChanged(async user=>{canEdit=!!user;$('adm').textContent=user?(editing?'Close Admin':'Open Admin Editor'):'Admin Login';if(user){const ref=db.collection('seating').doc('main');const snap=await ref.get();if(!snap.exists){await ref.set({sessions:DATA.sessions,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}}});}
+</script></body></html>
