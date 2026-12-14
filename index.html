@@ -144,7 +144,7 @@ const HEAD="<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=devi
 let DATA=JSON.parse($('seating-data').textContent);const clone=o=>JSON.parse(JSON.stringify(o));
 let draft=clone(DATA),q='',open=true,focus=null,editing=false,canEdit=false;
 // Add your Firebase web app configuration here after creating the Firebase project.
-const firebaseConfig={apiKey:'AIzaSyDZWiygF44ZjUnr1DLwHRR1YZ6k_espt4U',authDomain:'wedding-seating-e3769.firebaseapp.com',projectId:'wedding-seating-e3769',storageBucket:'wedding-seating-e3769.firebasestorage.app',messagingSenderId:'401268268102',appId:'1:401268268102:web:41330132e007b0cab53e47'};
+const firebaseConfig={apiKey:'AIzaSyDZWiykF44ZjUnr1DLwHRR1YZ6k_espt4U',authDomain:'wedding-seating-e3769.firebaseapp.com',projectId:'wedding-seating-e3769',storageBucket:'wedding-seating-e3769.firebasestorage.app',messagingSenderId:'401268268102',appId:'1:401268268102:web:41330132e007b0cab53e47'};
 let auth=null,db=null;
 try{if(firebaseConfig.apiKey!=='PASTE_API_KEY'){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();}}catch(e){console.error('Firebase setup:',e)}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
