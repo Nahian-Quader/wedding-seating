@@ -26,7 +26,7 @@ input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
 .st{position:absolute;top:0;left:50%;width:360px;height:336px;transform-origin:top center;transform:translateX(-50%) scale(var(--k,1))}
 .tb{position:absolute;left:106px;top:94px;width:148px;height:148px;border-radius:50%;background:var(--tab);border:1px solid var(--line);box-shadow:inset 0 0 0 7px var(--card),inset 0 0 0 8px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .tb small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}.tb b{font:500 44px/1 'Cormorant Garamond',Georgia,serif;margin:3px 0}.tb em{font-style:normal;font-size:11px;color:var(--mut)}
-.seat{position:absolute;width:80px;height:42px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px 5px;border-radius:12px;background:var(--chair);border:1px solid var(--line);box-shadow:calc(var(--ox)*3px) calc(var(--oy)*3px) 0 var(--back);font:500 11.5px/1.12 Jost,system-ui,sans-serif}
+.seat{position:absolute;width:68px;height:38px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px 4px;border-radius:10px;background:var(--chair);border:1px solid var(--line);box-shadow:calc(var(--ox)*3px) calc(var(--oy)*3px) 0 var(--back);font:500 10.5px/1.1 Jost,system-ui,sans-serif}
 .seat i{position:absolute;top:-7px;left:-5px;width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 9px/16px Jost,sans-serif;font-style:normal}
 .seat b{font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .seat.e b{color:var(--mut);font-style:italic;font-weight:400}.seat.m{background:var(--ab);border-color:var(--acc);box-shadow:calc(var(--ox)*3px) calc(var(--oy)*3px) 0 var(--acc)}
@@ -152,7 +152,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').re
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const buildHtml=d=>'<!doctype html><html lang="en"><head>'+HEAD+'<style id="css">'+$('css').textContent+'</style></head><body><div id="root"></div><script id="seating-data" type="application/json">'+JSON.stringify(d).replace(/</g,'\\u003c')+'<\/script><script id="app">'+$('app').textContent+'<\/script></body></html>';
 function find(){const t=norm(q).split(' ').filter(Boolean),r=[];if(!t.length)return r;draft.sessions.forEach((s,si)=>s.tables.forEach((tb,ti)=>tb.forEach((n,k)=>{if(n){const m=norm(n);if(t.every(w=>m.includes(w)))r.push({si,ti,k,n})}})));return r}
-function seat(si,ti,k,n,m,f){const a=(-90+30*k)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return `<div class="seat${n?'':' e'}${m?' m':''}${f?' f':''}" style="left:${(CX+RX*c-40).toFixed(1)}px;top:${(CY+RY*s-21).toFixed(1)}px;--ox:${c.toFixed(2)};--oy:${s.toFixed(2)}" data-s="${si}" data-t="${ti}" data-k="${k}"><i>${k+1}</i><b${n.length>22?' style="font-size:10.5px"':''}>${n?esc(n):'Empty'}</b></div>`}
+function seat(si,ti,k,n,m,f){const a=(-90+30*k)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return `<div class="seat${n?'':' e'}${m?' m':''}${f?' f':''}" style="left:${(CX+RX*c-34).toFixed(1)}px;top:${(CY+RY*s-19).toFixed(1)}px;--ox:${c.toFixed(2)};--oy:${s.toFixed(2)}" data-s="${si}" data-t="${ti}" data-k="${k}"><i>${k+1}</i><b${n.length>22?' style="font-size:10.5px"':''}>${n?esc(n):'Empty'}</b></div>`}
 function tables(){const hs=new Set(find().map(h=>h.si+'-'+h.ti+'-'+h.k));
 $('main').innerHTML=draft.sessions.map((s,si)=>`<section class="sess" id="s${si}"><div class="sh"><small>Session ${si+1}</small><h2>${esc(s.time)}</h2><p>BANGLADESH TIME (BDT)</p></div><div class="grid">${s.tables.map((tb,ti)=>`<article class="tc" id="t${si}-${ti}"><div class="wrap"><div class="st"><div class="tb"><small>Table</small><b>${ti+1}</b><em>${tb.filter(Boolean).length} / ${S} seated</em></div>${tb.map((n,k)=>seat(si,ti,k,n,hs.has(si+'-'+ti+'-'+k),focus===si+'-'+ti+'-'+k)).join('')}</div></div></article>`).join('')}</div></section>`).join('');fit()}
 function fit(){document.querySelectorAll('.wrap').forEach(w=>{const k=Math.min(1,w.clientWidth/W);w.style.setProperty('--k',k);w.style.height=H*k+'px'})}
@@ -200,6 +200,7 @@ async function loadCloudData(){
     if(snap.exists && snap.data().sessionsJson){
       DATA={sessions:JSON.parse(snap.data().sessionsJson)};
       draft=clone(DATA);
+      draft.sessions.forEach(session=>session.tables.forEach(table=>{while(table.length<S)table.push('')}));
       refresh();
     }
   }catch(e){
